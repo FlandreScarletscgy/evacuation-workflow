@@ -30,6 +30,8 @@ On Windows, use the MinGW-w64 build script in `c_engine` instead of the GCC loop
 
 ## Optional 3D replay
 
+![Two-floor replay with English labels](assets/replay-en.png)
+
 The Vue and Three.js viewer runs separately on Linux. It requires Node.js 22.12+, npm, GCC, and a compiled scenario. From the repository root with the desktop environment active, run:
 
 ```sh
