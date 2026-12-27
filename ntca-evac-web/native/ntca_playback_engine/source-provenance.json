@@ -1,0 +1,6 @@
+{
+  "upstream_project": "ntca-evac-desktop",
+  "upstream_source": "c_engine/src/ntca_c_engine.c",
+  "upstream_sha256": "109487b3534f20fa9c72b6401643a8694181ccde14bc4023bb69dcdc2113cee7",
+  "local_change": "Append engine-native agent and BufferGrid-slot records to frames v2 only"
+}

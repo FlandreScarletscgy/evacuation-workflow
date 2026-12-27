@@ -1,0 +1,62 @@
+{
+  "schema": "ntca.parameters",
+  "version": "1.0.0",
+  "provenance": {
+    "document": "并行元胞自动机框架-2026-07-20.pdf",
+    "document_sha256": "604cca97c5c8d1d3d4dd5710869c184fbb61d1377a34f235f7f5701d0c2c8fc5",
+    "interpretation": "paper-body-reset-v2"
+  },
+  "units": {
+    "length": "m",
+    "time": "s",
+    "specific_flow": "person/(m*s)"
+  },
+  "model": {
+    "mode": "paper_2026_07_20"
+  },
+  "grid": {
+    "flat_cell_size_m": 0.5
+  },
+  "clock": {
+    "delta_t_s": 0.1
+  },
+  "movement": {
+    "static_field_sensitivity": 1.0,
+    "flat_speed_m_s": 1.2,
+    "stair": {
+      "up_horizontal_speed": {
+        "coefficient_m_s": 0.8,
+        "slope_factor": "cos_theta"
+      },
+      "down_horizontal_speed": {
+        "coefficient_m_s": 1.0,
+        "slope_factor": "cos_theta"
+      },
+      "right_preference_alpha": 0.3
+    }
+  },
+  "capacity": {
+    "specific_flow_person_m_s": {
+      "door": 1.3,
+      "stair_down": 1.1,
+      "stair_up": 0.88
+    }
+  },
+  "merging": {
+    "floor_priority": 0.5,
+    "stair_priority": 0.5
+  },
+  "random": {
+    "seed": 7
+  },
+  "run": {
+    "max_time_s": 3600.0,
+    "parallel_workers": 0,
+    "result_frame_interval_s": 0.1,
+    "population": {
+      "mode": "pathfinder_or_random",
+      "random_count": 80,
+      "block_overrides": {}
+    }
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ntca.local/schema/annotation-2.0.0.json",
+  "title": "NTCA map annotation",
+  "type": "object",
+  "required": ["schema", "version", "source", "spatial"],
+  "properties": {
+    "schema": {"const": "ntca.annotation"},
+    "version": {"const": "2.0.0"},
+    "source": {
+      "type": "object",
+      "required": ["file", "sha256"],
+      "properties": {
+        "file": {"type": "string", "minLength": 1, "pattern": "\\.txt$"},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      },
+      "additionalProperties": true
+    },
+    "spatial": {
+      "type": "object",
+      "required": ["regions", "guidance_outlets", "topology", "disabled_auto_object_ids"],
+      "properties": {
+        "regions": {"type": "array", "items": {"$ref": "#/$defs/identifiedObject"}},
+        "guidance_outlets": {
+          "type": "array",
+          "items": {
+            "allOf": [
+              {"$ref": "#/$defs/identifiedObject"},
+              {
+                "type": "object",
+                "required": ["block_id", "outlet_node_ids"],
+                "properties": {
+                  "block_id": {"$ref": "#/$defs/id"},
+                  "outlet_node_ids": {
+                    "type": "array",
+                    "minItems": 1,
+                    "uniqueItems": true,
+                    "items": {"$ref": "#/$defs/id"}
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "topology": {
+          "type": "object",
+          "required": ["nodes", "edges"],
+          "properties": {
+            "nodes": {"type": "array", "items": {"$ref": "#/$defs/identifiedObject"}},
+            "edges": {"type": "array", "items": {"$ref": "#/$defs/identifiedObject"}}
+          },
+          "additionalProperties": true
+        },
+        "disabled_auto_object_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/id"}
+        }
+      },
+      "additionalProperties": true
+    },
+    "extensions": {"type": "object"}
+  },
+  "$defs": {
+    "id": {"type": "string", "minLength": 1},
+    "identifiedObject": {
+      "type": "object",
+      "required": ["id"],
+      "properties": {"id": {"$ref": "#/$defs/id"}},
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

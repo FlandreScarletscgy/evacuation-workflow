@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pathfinder 标注工具</title>
+  <link rel="stylesheet" href="/css/style.css?v=5" />
+</head>
+<body>
+  <div id="app">
+    <!-- 左侧控制面板 -->
+    <aside id="sidebar">
+      <h1 class="title">Pathfinder 标注工具</h1>
+
+      <section class="panel">
+        <h2>地图</h2>
+        <label class="file-btn">
+          <input type="file" id="file-input" accept=".txt,.json" hidden />
+          <span>上传地图</span>
+        </label>
+        <button id="reference-demo-btn" class="btn">加载参考地图</button>
+        <div id="stats" class="stats hidden"></div>
+      </section>
+
+      <section class="panel hidden" id="view-panel">
+        <h2>视图</h2>
+        <div class="seg">
+          <button id="view-navmesh" class="seg-btn active">导航网格</button>
+          <button id="view-grid" class="seg-btn">网格模型</button>
+        </div>
+
+        <label class="row hidden" id="floor-row">
+          <span>楼层</span>
+          <select id="floor-select"></select>
+        </label>
+        <label class="check hidden" id="show-all-floors-row">
+          <input type="checkbox" id="chk-all-floors" /> 叠层显示所有楼层
+        </label>
+
+        <label class="row" id="grid-size-row">
+          <span>网格尺寸 <b id="grid-size-val">0.5</b> m</span>
+          <input type="range" id="grid-size" min="0.2" max="5.0" step="0.1" value="0.5" />
+        </label>
+
+        <label class="check"><input type="checkbox" id="chk-distance" /> 距离场热力图</label>
+        <label class="check"><input type="checkbox" id="chk-realcolor" checked /> 使用真实房间配色</label>
+        <label class="check"><input type="checkbox" id="chk-edges" checked /> 显示边界 / 门 / 出口</label>
+
+        <button id="reset-view" class="btn">重置视图</button>
+      </section>
+
+      <section class="panel hidden" id="legend-panel">
+        <h2>距离场图例</h2>
+        <div class="legend-bar"></div>
+        <div class="legend-labels"><span>近出口</span><span id="legend-max">远</span></div>
+      </section>
+
+      <section class="panel hidden" id="region-panel">
+        <h2>区域划分</h2>
+        <button id="region-select" class="btn">选择房间</button>
+        <div class="region-actions hidden" id="region-actions">
+          <button id="region-confirm" class="btn btn-primary">确认切分</button>
+          <button id="region-retry" class="btn">重画</button>
+          <button id="region-cancel" class="btn">取消</button>
+        </div>
+        <label class="check"><input type="checkbox" id="chk-show-regions" checked /> 显示区域</label>
+        <div id="region-metrics" class="region-metrics hidden"></div>
+        <div id="region-list" class="region-list">
+          <div class="empty-hint">暂无切分</div>
+        </div>
+      </section>
+
+      <section class="panel hidden" id="topology-panel">
+        <h2>拓扑节点</h2>
+        <button id="topology-add-other" class="btn">添加其他节点</button>
+        <button id="topology-add-transition" class="btn">添加过渡节点</button>
+        <button id="topology-move" class="btn">移动节点</button>
+        <button id="topology-delete-mode" class="btn">删除节点/连线</button>
+        <button id="topology-connect" class="btn">连接节点</button>
+        <button id="topology-manual-connect" class="btn">手工连线</button>
+        <button id="topology-edit-connectors" class="btn">编辑连接格点</button>
+        <button id="topology-reset-connectors" class="btn hidden">恢复自动格点</button>
+        <button id="topology-compile" class="btn">编译拓扑</button>
+        <button id="topology-cancel" class="btn hidden">取消标注</button>
+        <label class="check"><input type="checkbox" id="chk-show-topology" checked /> 显示节点</label>
+        <label class="check"><input type="checkbox" id="chk-show-connectors" checked /> 显示连接器格点</label>
+        <div id="topology-summary" class="topology-summary"></div>
+        <div id="topology-compile-report" class="topology-compile-report hidden"></div>
+        <div id="topology-list" class="topology-list">
+          <div class="empty-hint">点击画布节点或连线查看详情</div>
+        </div>
+        <div id="topology-edge-list" class="topology-list hidden"></div>
+      </section>
+
+      <section class="panel hidden" id="ntca-files-panel">
+        <h2>NTCA 文件</h2>
+        <div class="empty-hint">新版桌面端直接打开一个包含地图、标注和参数的 TXT</div>
+        <button id="ntca-scenario-export" class="btn btn-primary">导出包含标注的 TXT</button>
+        <button id="legacy-annotation-export" class="btn">导出旧版兼容标注</button>
+      </section>
+
+      <div class="foot">区域 · 拓扑 · 场景导出</div>
+    </aside>
+
+    <!-- 主画布区 -->
+    <main id="canvas-wrap">
+      <div id="hover-tip" class="hover-tip hidden"></div>
+      <div id="topology-inspector" class="topology-inspector hidden"></div>
+      <div id="loading" class="loading hidden"><div class="spinner"></div><span id="loading-msg">处理中…</span></div>
+      <div class="zoom-ctrl">
+        <button id="zoom-in">+</button>
+        <button id="zoom-out">−</button>
+      </div>
+      <div id="status-bar" class="status-bar"></div>
+    </main>
+  </div>
+
+  <script type="module" src="/js/main.js?v=52"></script>
+</body>
+</html>

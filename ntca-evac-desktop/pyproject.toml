@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ntca-evac-desktop"
+version = "0.1.0"
+description = "Formal two-dimensional NTCA evacuation desktop suite"
+requires-python = ">=3.11"
+dependencies = [
+  "jsonschema>=4.10,<5",
+  "numpy>=2,<3",
+  "pydantic>=2.10,<3",
+]
+
+[tool.setuptools.packages.find]
+where = [".", "algorithm_core", "gui_frontend"]
+include = [
+  "ntca_evac_desktop*",
+  "ntca_core*",
+  "ntca_gui*",
+  "vendor*",
+]
+
+[tool.pytest.ini_options]
+pythonpath = [".", "algorithm_core", "gui_frontend"]
+testpaths = ["tests"]

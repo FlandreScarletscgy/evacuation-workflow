@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ntca.local/schema/parameters-1.0.0.json",
+  "title": "NTCA parameters",
+  "type": "object",
+  "required": ["schema", "version", "provenance", "units", "model", "grid", "clock", "movement", "capacity", "merging", "random", "run"],
+  "properties": {
+    "schema": {"const": "ntca.parameters"},
+    "version": {"const": "1.0.0"},
+    "provenance": {
+      "type": "object",
+      "required": ["document", "document_sha256", "interpretation"],
+      "properties": {
+        "document": {"type": "string", "minLength": 1},
+        "document_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "interpretation": {"type": "string", "minLength": 1}
+      },
+      "additionalProperties": true
+    },
+    "units": {
+      "const": {"length": "m", "time": "s", "specific_flow": "person/(m*s)"}
+    },
+    "model": {
+      "type": "object",
+      "required": ["mode"],
+      "properties": {
+        "mode": {"const": "paper_2026_07_20"}
+      },
+      "additionalProperties": true
+    },
+    "grid": {
+      "type": "object",
+      "required": ["flat_cell_size_m"],
+      "properties": {"flat_cell_size_m": {"type": "number", "exclusiveMinimum": 0}},
+      "additionalProperties": true
+    },
+    "clock": {
+      "type": "object",
+      "required": ["delta_t_s"],
+      "properties": {
+        "delta_t_s": {"type": "number", "exclusiveMinimum": 0}
+      },
+      "additionalProperties": true
+    },
+    "movement": {
+      "type": "object",
+      "required": ["static_field_sensitivity", "flat_speed_m_s", "stair"],
+      "properties": {
+        "static_field_sensitivity": {"type": "number", "minimum": 0},
+        "flat_speed_m_s": {"type": "number", "exclusiveMinimum": 0},
+        "stair": {
+          "type": "object",
+          "required": ["up_horizontal_speed", "down_horizontal_speed", "right_preference_alpha"],
+          "properties": {
+            "up_horizontal_speed": {"$ref": "#/$defs/stairSpeed"},
+            "down_horizontal_speed": {"$ref": "#/$defs/stairSpeed"},
+            "right_preference_alpha": {"type": "number", "minimum": 0, "maximum": 0.3333333333333333}
+          },
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": true
+    },
+    "capacity": {
+      "type": "object",
+      "required": ["specific_flow_person_m_s"],
+      "properties": {
+        "specific_flow_person_m_s": {
+          "type": "object",
+          "required": ["door", "stair_down", "stair_up"],
+          "properties": {
+            "door": {"type": "number", "minimum": 0},
+            "stair_down": {"type": "number", "minimum": 0},
+            "stair_up": {"type": "number", "minimum": 0}
+          },
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": true
+    },
+    "merging": {
+      "type": "object",
+      "required": ["floor_priority", "stair_priority"],
+      "properties": {
+        "floor_priority": {"type": "number", "minimum": 0, "maximum": 1},
+        "stair_priority": {"type": "number", "minimum": 0, "maximum": 1}
+      },
+      "additionalProperties": true
+    },
+    "random": {
+      "type": "object",
+      "required": ["seed"],
+      "properties": {
+        "seed": {"type": ["integer", "null"]}
+      },
+      "additionalProperties": true
+    },
+    "run": {
+      "type": "object",
+      "required": ["max_time_s", "parallel_workers", "result_frame_interval_s", "population"],
+      "properties": {
+        "max_time_s": {"type": "number", "exclusiveMinimum": 0},
+        "parallel_workers": {"type": "integer", "minimum": 0},
+        "result_frame_interval_s": {"type": "number", "exclusiveMinimum": 0},
+        "population": {
+          "type": "object",
+          "required": ["mode", "random_count", "block_overrides"],
+          "properties": {
+            "mode": {"enum": ["pathfinder_or_random", "random", "pathfinder"]},
+            "random_count": {"type": "integer", "minimum": 0},
+            "block_overrides": {
+              "type": "object",
+              "additionalProperties": {"type": "integer", "minimum": 0}
+            }
+          },
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "$defs": {
+    "stairSpeed": {
+      "type": "object",
+      "required": ["coefficient_m_s", "slope_factor"],
+      "properties": {
+        "coefficient_m_s": {"type": "number", "exclusiveMinimum": 0},
+        "slope_factor": {"const": "cos_theta"}
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}
